@@ -91,11 +91,23 @@ function resourcesFor(p) {
 function readSmall(p) {
   try { const st = fs.statSync(p); if (st.size > 2_000_000) return null; return fs.readFileSync(p).toString("latin1"); } catch { return null; }
 }
+function statErr(p) { try { fs.statSync(p); return null; } catch (e) { return e.code || "ERR"; } }
+// say exactly what went wrong, so a missing Discord isn't confused with macOS blocking access
+function whyMissing(res) {
+  if (!res) return "Discord's files weren't found here. Open Discord once, then rescan.";
+  const codes = [statErr(res), statErr(path.join(res, "app.asar"))];
+  if (PLATFORM === "darwin" && codes.some(c => c === "EPERM" || c === "EACCES"))
+    return "macOS blocked access to Discord. Open System Settings > Privacy & Security > App Management, turn on R9inycord Installer, then reopen it.";
+  if (codes[0] === "ENOENT") return "Discord looks broken or unfinished here (no Resources folder). Reinstall Discord from discord.com, open it once, then rescan.";
+  if (exists(path.join(res, "app")))
+    return "Another mod changed Discord in an old way. Reinstall Discord from discord.com, open it once, then rescan.";
+  return "Discord's files weren't found here (" + (codes[1] || "missing") + "). Reinstall Discord from discord.com, open it once, then rescan.";
+}
 function describe(branch, p, custom) {
   const res = resourcesFor(p);
   const entry = { name: branch ? branch.name : "Custom", path: p, custom: !!custom, status: "clean", resources: res };
   if (!res || (!exists(path.join(res, "app.asar")) && !exists(path.join(res, "_app.asar")))) {
-    entry.note = "Discord's files weren't found here. Open Discord once, then rescan.";
+    entry.note = whyMissing(res);
     return entry;
   }
   const asar = readSmall(path.join(res, "app.asar"));
@@ -163,7 +175,12 @@ function shq(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'"; }
 async function asAdmin(script) {
   const osa = `do shell script ${JSON.stringify(script)} with administrator privileges`;
   const r = await run("osascript", ["-e", osa]);
-  if (r.err) throw new Error(/cancel/i.test(r.stderr || "") ? "The password prompt was cancelled." : (r.stderr || r.err.message).trim());
+  if (r.err) {
+    const msg = (r.stderr || r.err.message || "").trim();
+    if (/cancel/i.test(msg)) throw new Error("The password prompt was cancelled.");
+    if (/not permitted/i.test(msg)) throw new Error("macOS blocked changes to Discord. Open System Settings > Privacy & Security > App Management, turn on R9inycord Installer, then reopen it and try again.");
+    throw new Error(msg);
+  }
 }
 async function withFallback(fn, adminScript) {
   try { fn(); }

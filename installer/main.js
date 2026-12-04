@@ -25,7 +25,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false }
   };
   if (process.platform === "darwin") {
-    Object.assign(opts, { titleBarStyle: "hiddenInset", trafficLightPosition: { x: 18, y: 18 }, vibrancy: "under-window", visualEffectState: "active" });
+    Object.assign(opts, { titleBarStyle: "hiddenInset", trafficLightPosition: { x: 18, y: 18 }, vibrancy: "hud", visualEffectState: "active" });
   } else {
     Object.assign(opts, { titleBarStyle: "hidden", titleBarOverlay: { color: "#00000000", symbolColor: "#e4e4e7", height: 40 } });
     if (GLASS === "acrylic") opts.backgroundMaterial = "acrylic";
