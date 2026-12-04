@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to attach the installers to (for example 1.0.26)"
+        description: "Release tag to attach the installers to. Must start with v (for example v1.0.28), or updates inside Discord fail"
         required: true
 
 permissions:
