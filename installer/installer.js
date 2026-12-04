@@ -7,17 +7,18 @@ const path = require("path");
 const os = require("os");
 const { execFile, spawn } = require("child_process");
 
-const PLATFORM = process.platform;
+const PLATFORM = (process.env.R9INYCORD_TEST && process.env.R9INYCORD_TEST_PLATFORM) || process.platform;
+const HOME = (process.env.R9INYCORD_TEST && process.env.R9INYCORD_TEST_HOME) || os.homedir();
 const PAYLOAD_DIR = path.join(__dirname, "payload");
 const PAYLOAD_FILES = ["patcher.js", "preload.js", "renderer.js", "renderer.css"];
 const LOADER_MARK = "// R9inycord loader";
 const OPENASAR_URL = "https://github.com/GooseMod/OpenAsar/releases/download/nightly/app.asar";
 
 const BRANCHES = [
-  { name: "Discord", win: "Discord", exe: "Discord.exe", mac: "Discord.app", proc: "Discord" },
-  { name: "Discord PTB", win: "DiscordPTB", exe: "DiscordPTB.exe", mac: "Discord PTB.app", proc: "Discord PTB" },
-  { name: "Discord Canary", win: "DiscordCanary", exe: "DiscordCanary.exe", mac: "Discord Canary.app", proc: "Discord Canary" },
-  { name: "Discord Development", win: "DiscordDevelopment", exe: "DiscordDevelopment.exe", mac: "Discord Development.app", proc: "Discord Development" }
+  { name: "Discord", data: "discord", win: "Discord", exe: "Discord.exe", mac: "Discord.app", proc: "Discord" },
+  { name: "Discord PTB", data: "discordptb", win: "DiscordPTB", exe: "DiscordPTB.exe", mac: "Discord PTB.app", proc: "Discord PTB" },
+  { name: "Discord Canary", data: "discordcanary", win: "DiscordCanary", exe: "DiscordCanary.exe", mac: "Discord Canary.app", proc: "Discord Canary" },
+  { name: "Discord Development", data: "discorddevelopment", win: "DiscordDevelopment", exe: "DiscordDevelopment.exe", mac: "Discord Development.app", proc: "Discord Development" }
 ];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -82,8 +83,26 @@ function latestAppDir(base) {
   dirs.sort((a, b) => versionCmp(b.slice(4), a.slice(4)));
   return dirs[0] ? path.join(base, dirs[0]) : null;
 }
-function resourcesFor(p) {
-  if (PLATFORM === "darwin" || p.endsWith(".app")) return path.join(p, "Contents", "Resources");
+const hasAsar = r => exists(path.join(r, "app.asar")) || exists(path.join(r, "_app.asar"));
+// Discord's newer Mac launcher keeps the real app in ~/Library/Application Support/discord/app-x.y.z/Discord.app
+function macAppIn(dir) {
+  const app = latestAppDir(dir);
+  if (!app) return null;
+  let bundles = [];
+  try { bundles = fs.readdirSync(app).filter(n => n.endsWith(".app")); } catch {}
+  return bundles[0] ? path.join(app, bundles[0], "Contents", "Resources") : null;
+}
+function resourcesFor(p, branch) {
+  if (PLATFORM === "darwin" || p.endsWith(".app")) {
+    if (p.endsWith(".app")) {
+      const own = path.join(p, "Contents", "Resources");
+      if (hasAsar(own) || PLATFORM !== "darwin") return own;
+      // the bundle in /Applications is only a launcher: look where it put the real app
+      const launched = branch && macAppIn(path.join(HOME, "Library", "Application Support", branch.data));
+      return launched && hasAsar(launched) ? launched : (launched || own);
+    }
+    return macAppIn(p) || path.join(p, "Contents", "Resources");
+  }
   if (exists(path.join(p, "resources", "app.asar")) || exists(path.join(p, "resources", "_app.asar"))) return path.join(p, "resources");
   const app = latestAppDir(p);
   return app ? path.join(app, "resources") : null;
@@ -96,15 +115,19 @@ function statErr(p) { try { fs.statSync(p); return null; } catch (e) { return e.
 function whyMissing(res) {
   if (!res) return "Discord's files weren't found here. Open Discord once, then rescan.";
   const codes = [statErr(res), statErr(path.join(res, "app.asar"))];
+  if (PLATFORM === "darwin" && statErr(path.join(HOME, "Library", "Application Support", "discord")) === null) {
+    try { fs.readdirSync(path.join(HOME, "Library", "Application Support", "discord")); }
+    catch (e) { if (e.code === "EPERM" || e.code === "EACCES") codes.push(e.code); }
+  }
   if (PLATFORM === "darwin" && codes.some(c => c === "EPERM" || c === "EACCES"))
-    return "macOS blocked access to Discord. Open System Settings > Privacy & Security > App Management, turn on R9inycord Installer, then reopen it.";
+    return "macOS blocked access to Discord. Open System Settings > Privacy & Security > Full Disk Access, turn on R9inycord Installer, then quit and reopen it.";
   if (codes[0] === "ENOENT") return "Discord looks broken or unfinished here (no Resources folder). Reinstall Discord from discord.com, open it once, then rescan.";
   if (exists(path.join(res, "app")))
     return "Another mod changed Discord in an old way. Reinstall Discord from discord.com, open it once, then rescan.";
   return "Discord's files weren't found here (" + (codes[1] || "missing") + "). Reinstall Discord from discord.com, open it once, then rescan.";
 }
 function describe(branch, p, custom) {
-  const res = resourcesFor(p);
+  const res = resourcesFor(p, branch);
   const entry = { name: branch ? branch.name : "Custom", path: p, custom: !!custom, status: "clean", resources: res };
   if (!res || (!exists(path.join(res, "app.asar")) && !exists(path.join(res, "_app.asar")))) {
     entry.note = whyMissing(res);
@@ -127,7 +150,7 @@ function findInstalls(customPath) {
     const local = process.env.LOCALAPPDATA || path.join(os.homedir(), "AppData", "Local");
     for (const b of BRANCHES) { const p = path.join(local, b.win); if (exists(p)) out.push(describe(b, p)); }
   } else if (PLATFORM === "darwin") {
-    for (const root of ["/Applications", path.join(os.homedir(), "Applications")])
+    for (const root of ["/Applications", path.join(HOME, "Applications")])
       for (const b of BRANCHES) { const p = path.join(root, b.mac); if (exists(p)) out.push(describe(b, p)); }
   } else {
     for (const p of ["/usr/share/discord", "/opt/discord", "/usr/lib/discord", path.join(os.homedir(), ".local/share/discord")])
@@ -178,7 +201,7 @@ async function asAdmin(script) {
   if (r.err) {
     const msg = (r.stderr || r.err.message || "").trim();
     if (/cancel/i.test(msg)) throw new Error("The password prompt was cancelled.");
-    if (/not permitted/i.test(msg)) throw new Error("macOS blocked changes to Discord. Open System Settings > Privacy & Security > App Management, turn on R9inycord Installer, then reopen it and try again.");
+    if (/not permitted/i.test(msg)) throw new Error("macOS blocked changes to Discord. Open System Settings > Privacy & Security > Full Disk Access and App Management, turn on R9inycord Installer, then reopen it and try again.");
     throw new Error(msg);
   }
 }
