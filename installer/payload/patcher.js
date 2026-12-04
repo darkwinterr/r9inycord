@@ -1,4 +1,4 @@
-// Vencord 1.0.26
+// Vencord 1.0.27
 // Standalone: false
 // Platform: linux
 // Updater Disabled: true

@@ -17,7 +17,7 @@ const GLASS = glassSupport();
 let win;
 function createWindow() {
   const opts = {
-    width: 1120, height: 740, minWidth: 900, minHeight: 600,
+    width: 1080, height: 720, minWidth: 880, minHeight: 600,
     title: "R9inycord Installer",
     show: false,
     backgroundColor: GLASS === "none" ? "#0b0b0c" : "#00000000",
@@ -27,7 +27,7 @@ function createWindow() {
   if (process.platform === "darwin") {
     Object.assign(opts, { titleBarStyle: "hiddenInset", trafficLightPosition: { x: 18, y: 18 }, vibrancy: "hud", visualEffectState: "active" });
   } else {
-    Object.assign(opts, { titleBarStyle: "hidden", titleBarOverlay: { color: "#00000000", symbolColor: "#e4e4e7", height: 40 } });
+    Object.assign(opts, { titleBarStyle: "hidden", titleBarOverlay: { color: "#00000000", symbolColor: "#e4e4e7", height: 56 } });
     if (GLASS === "acrylic") opts.backgroundMaterial = "acrylic";
   }
   win = new BrowserWindow(opts);
@@ -75,6 +75,12 @@ const api = {
     return { path: r.canceled ? null : r.filePaths[0] };
   },
   license: () => { shell.openExternal("https://github.com/darkwinterr/r9inycord/blob/main/LICENSE"); return { ok: true }; },
+  openurl: (b) => {
+    const urls = { issues: "https://github.com/darkwinterr/r9inycord/issues", releases: "https://github.com/darkwinterr/r9inycord/releases" };
+    const u = urls[b && b.url];
+    if (!u) return { ok: false, error: "Unknown link." };
+    shell.openExternal(u); return { ok: true };
+  },
   quit: () => { setTimeout(() => app.quit(), 50); return { ok: true }; }
 };
 
@@ -89,8 +95,9 @@ ipcMain.handle("api", async (_e, name, body) => {
 async function snapshot(dir) {
   const { desktopCapturer, screen } = require("electron");
   const fs = require("fs");
-  const shots = [["1-install", ""], ["2-options", "document.querySelector('[data-page=options]').click()"],
-    ["3-repair", "document.querySelector('[data-page=welcome]').click();document.querySelector('[data-m=repair]').click();document.getElementById('go').click()"]];
+  const shots = [["1-install", ""], ["2-discord", "document.getElementById('tourSkip').click();document.querySelector('[data-page=discord]').click()"],
+    ["3-help", "document.querySelector('[data-page=help]').click()"],
+    ["4-repair", "document.querySelector('[data-page=install]').click();document.querySelector('[data-m=repair]').click()"]];
   win.setAlwaysOnTop(true); win.focus();
   for (const [name, js] of shots) {
     if (js) await win.webContents.executeJavaScript(js);

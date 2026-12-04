@@ -7,105 +7,158 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="weather" aria-hidden="true"><div class="rain" id="rain"></div><div class="snow" id="snow"></div></div>
-<div class="titlebar"></div>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <img class="logo-img" src="logo.png" alt="">
-      <div class="brand-text"><div class="brand-name">R9inycord</div><div class="tag">Installer</div></div>
+<canvas class="weather" id="weather" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-img" src="logo.png" alt="">
+    <span class="brand-name">R9inycord</span>
+    <span class="brand-tag">Installer</span>
+  </div>
+  <nav id="nav" class="tabs" aria-label="Sections">
+    <span class="tab-glow" id="tabGlow" aria-hidden="true"></span>
+    <button data-page="install" class="active">Install</button>
+    <button data-page="discord">Your Discord</button>
+    <button data-page="help">Help</button>
+    <button data-page="advanced">Advanced</button>
+    <button data-page="about">About</button>
+  </nav>
+  <span class="topver" id="topVer">…</span>
+</header>
+
+<main class="content" id="content">
+
+  <!-- INSTALL -->
+  <section class="page active" id="page-install">
+    <div class="hero glass">
+      <img class="hero-logo" src="logo.png" alt="">
+      <div class="hero-text">
+        <p class="kicker" id="kicker">Welcome</p>
+        <h1 id="heroTitle">Install R9inycord</h1>
+        <p class="sub" id="heroSub">Plugins and a cleaner look for the Discord desktop app. It only takes a minute.</p>
+      </div>
+      <div class="hero-status" id="heroStatus"></div>
     </div>
-    <nav id="nav">
-      <button data-page="welcome" class="active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11.5h3V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.5h3z"/></svg>Install</button>
-      <button data-page="options"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Install Options</button>
-      <button data-page="advanced"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>Advanced</button>
-      <button data-page="about"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>About</button>
-    </nav>
-  </aside>
 
-  <section class="main">
-    <div class="content">
-      <div class="page active" id="page-welcome">
-        <h1>Install R9inycord</h1>
-        <p class="sub">Adds plugins and themes to the Discord desktop app.</p>
-
-        <div class="card dl">
-          <div class="body">
-            <div class="label">R9inycord files</div>
-            <div class="pathbox" id="dataDir">…</div>
-          </div>
-          <button class="btn" id="openDir"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z"/></svg>Open Folder</button>
-        </div>
-
-        <div class="row2">
-          <div class="card info">
-            <h3>Versions</h3>
-            <div class="line">Installer: <span id="instVer">…</span></div>
-            <div class="line">Installed: <span id="localVer">…</span></div>
-            <div class="line">Available: <span id="latestVer">…</span></div>
-          </div>
-          <div class="card warnbox">
-            <svg class="tri" viewBox="0 0 64 56"><path d="M32 2 62 54H2z" fill="currentColor"/><rect x="29" y="18" width="6" height="20" rx="3" class="cut"/><circle cx="32" cy="45" r="3.6" class="cut"/></svg>
-            <div>
-              <div class="t1">Only download R9inycord from someone you trust. Copies from other places may have been changed to steal your account.</div>
-              <div class="t2">If you downloaded it from anywhere else, uninstall it.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card methods">
-          <h3>Action</h3>
-          <div class="mgrid" id="methods">
-            <div class="method sel" data-m="install"><svg class="mi" viewBox="0 0 24 24" fill="currentColor"><path d="M19 10a6 6 0 0 0-11.6-1.9A4.5 4.5 0 0 0 6.5 17H18a3.5 3.5 0 0 0 1-7zm-6.2 5.6-.8.8-.8-.8L8.5 13h2.5V9h2v4h2.5z"/></svg><div class="mt" id="branchName">Stable</div><div class="ms">Recommended</div></div>
-            <div class="method" data-m="repair"><svg class="mi" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 18.6 13 9.9a6 6 0 0 0-7.8-7.6l4 4-3 3-4-4A6 6 0 0 0 9.9 13l8.7 8.7a1.5 1.5 0 0 0 2 0l1-1a1.5 1.5 0 0 0 .1-2.1z"/></svg><div class="mt">Reinstall / Repair</div><div class="ms">Replace damaged files</div></div>
-            <div class="method" data-m="uninstall"><svg class="mi" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm3 2v8h2v-8zm4 0v8h2v-8z"/></svg><div class="mt">Uninstall</div><div class="ms">Remove R9inycord</div></div>
-            <div class="method" data-m="openasar"><svg class="mi" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div class="mt">Install OpenAsar</div><div class="ms">Optional Discord patch</div></div>
-          </div>
-        </div>
-
-        <div class="toast" id="toast"></div>
+    <div class="grid2">
+      <div class="glass panel" id="tourTarget">
+        <div class="panel-h"><h3>Installing into</h3><button class="link" id="changeTarget">Change</button></div>
+        <div class="target-now" id="targetNow">Looking for Discord…</div>
       </div>
-
-      <div class="page" id="page-options">
-        <h1>Install Options</h1>
-        <p class="sub">Choose which Discord to install R9inycord into. Stable is recommended for most people.</p>
-        <div class="note-box" id="macnote" hidden><b>Mac:</b> when Discord updates itself on a Mac, it removes R9inycord. If that happens, open this installer again and click <b>Reinstall / Repair</b>.</div>
-        <div id="targets"></div>
-      </div>
-
-      <div class="page" id="page-advanced">
-        <h1>Advanced</h1>
-        <p class="sub">Use a Discord installed somewhere unusual, or manage R9inycord's files.</p>
-        <div class="card info gap">
-          <h3>Custom install location</h3>
-          <div class="hint" id="customHint">Paste the folder Discord is installed in.</div>
-          <input class="field" id="customPath" placeholder="Discord's folder" spellcheck="false">
-          <div class="stack"><button class="btn" id="browse">Browse…</button><button class="btn" id="useCustom">Use this location</button></div>
-        </div>
-        <div class="card info">
-          <h3>R9inycord files</h3>
-          <div class="hint">R9inycord's files and your settings are stored in:</div>
-          <div class="pathbox" id="dataDir2">…</div>
-          <div class="stack"><button class="btn" id="openDir2">Open Folder</button><button class="btn" id="refresh">Rescan for Discord</button></div>
-        </div>
-      </div>
-
-      <div class="page" id="page-about">
-        <h1>About</h1>
-        <p class="sub">R9inycord <span id="aboutVer"></span></p>
-        <div class="card info about">
-          <p>R9inycord customises the Discord desktop app with plugins and themes. It runs entirely on your own computer.</p>
-          <p>R9inycord is built on Vencord and is free software under the GNU General Public License v3. <a href="#" id="licenseLink">View license</a></p>
-          <div class="stack"><button class="btn" id="quit">Close Installer</button></div>
+      <div class="glass panel">
+        <div class="panel-h"><h3>Versions</h3></div>
+        <div class="vers">
+          <div><span>Installed</span><b id="localVer">…</b></div>
+          <div><span>Newest</span><b id="latestVer">…</b></div>
+          <div><span>Installer</span><b id="instVer">…</b></div>
         </div>
       </div>
     </div>
 
-    <div class="footer">
-      <button class="go" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg><span id="goLabel">Install R9inycord</span></button>
+    <div class="glass panel" id="tourActions">
+      <div class="panel-h"><h3>What do you want to do?</h3></div>
+      <div class="mgrid" id="methods">
+        <button class="method sel" data-m="install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><b>Install</b><small>Add R9inycord to Discord</small></button>
+        <button class="method" data-m="repair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg><b>Repair</b><small>Fix it after a Discord update</small></button>
+        <button class="method" data-m="uninstall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><b>Uninstall</b><small>Put Discord back to normal</small></button>
+        <button class="method" data-m="openasar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><b>OpenAsar</b><small>Optional: faster Discord startup</small></button>
+      </div>
+      <div class="go-row">
+        <p class="go-note" id="goNote">Discord will close for a moment and reopen by itself.</p>
+        <button class="go" id="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><span id="goLabel">Install R9inycord</span></button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+
+    <div class="steps glass">
+      <div class="step"><i>1</i><div><b>Pick your Discord</b><small>Stable is right for most people</small></div></div>
+      <div class="step"><i>2</i><div><b>Press Install</b><small>Discord closes and reopens</small></div></div>
+      <div class="step"><i>3</i><div><b>Open User Settings</b><small>The gear next to your name</small></div></div>
+      <div class="step"><i>4</i><div><b>Find R9inycord</b><small>Turn plugins on and off there</small></div></div>
+    </div>
+
+    <p class="safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Only download R9inycord from its GitHub page. Copies from anywhere else may have been changed to steal your account.</p>
+  </section>
+
+  <!-- YOUR DISCORD -->
+  <section class="page" id="page-discord">
+    <h1>Your Discord</h1>
+    <p class="sub">Choose which Discord to install into. <b>Stable</b> is the normal Discord most people use.</p>
+    <div class="note glass" id="macnote" hidden><b>On a Mac,</b> Discord updates remove R9inycord. If it disappears, open this installer and press <b>Repair</b>.</div>
+    <div id="targets" class="targets"></div>
+    <p class="hint-row">Don't see yours? Open Discord once, then press <button class="link" id="rescan2">Rescan</button>, or set a folder in <button class="link" data-go="advanced">Advanced</button>.</p>
+  </section>
+
+  <!-- HELP -->
+  <section class="page" id="page-help">
+    <div class="help-head">
+      <div>
+        <h1>Help</h1>
+        <p class="sub">Step-by-step setup, and what to do when something goes wrong.</p>
+      </div>
+      <div class="seg" id="osSeg" role="tablist" aria-label="Your computer">
+        <button data-os="win32" role="tab">Windows</button>
+        <button data-os="darwin" role="tab">Mac</button>
+      </div>
+    </div>
+
+    <div class="glass panel">
+      <div class="panel-h"><h3>Getting started</h3><button class="link" id="replayTour">Show the tutorial again</button></div>
+      <ol class="guide" id="guide"></ol>
+    </div>
+
+    <div class="glass panel">
+      <div class="panel-h"><h3>If something isn't working</h3></div>
+      <div class="faq" id="faq"></div>
+    </div>
+
+    <div class="glass panel stuck">
+      <div><b>Still stuck?</b><small>Open an issue on GitHub. Say whether you're on Windows or Mac, which Discord you use, and what happened.</small></div>
+      <button class="btn" id="issues">Report a problem</button>
     </div>
   </section>
+
+  <!-- ADVANCED -->
+  <section class="page" id="page-advanced">
+    <h1>Advanced</h1>
+    <p class="sub">Use a Discord installed somewhere unusual, or look at R9inycord's files.</p>
+    <div class="glass panel">
+      <div class="panel-h"><h3>Custom Discord location</h3></div>
+      <p class="hint" id="customHint">Paste the folder Discord is installed in.</p>
+      <input class="field" id="customPath" placeholder="Discord's folder" spellcheck="false">
+      <div class="stack"><button class="btn" id="browse">Browse…</button><button class="btn" id="useCustom">Use this location</button></div>
+    </div>
+    <div class="glass panel">
+      <div class="panel-h"><h3>R9inycord files</h3></div>
+      <p class="hint">Your R9inycord settings and files are kept here, even if you uninstall.</p>
+      <div class="pathbox" id="dataDir">…</div>
+      <div class="stack"><button class="btn" id="openDir">Open folder</button><button class="btn" id="refresh">Rescan for Discord</button></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="glass about">
+      <img src="logo.png" alt="">
+      <h1>R9inycord <span id="aboutVer"></span></h1>
+      <p>R9inycord customises the Discord desktop app with plugins and a cleaner look. Everything runs on your own computer.</p>
+      <p>It's built on Vencord and is free software under the GNU General Public License v3.</p>
+      <div class="stack center"><button class="btn" id="licenseLink">View license</button><button class="btn" id="quit">Close installer</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- first-run tutorial -->
+<div class="tour" id="tour" hidden>
+  <div class="tour-hole" id="tourHole"></div>
+  <div class="tour-card glass" id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <p class="tour-step" id="tourStep">1 of 4</p>
+    <h2 id="tourTitle"></h2>
+    <p id="tourText"></p>
+    <div class="tour-btns"><button class="link" id="tourSkip">Skip</button><button class="btn solid" id="tourNext">Next</button></div>
+  </div>
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
