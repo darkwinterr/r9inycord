@@ -1,0 +1,10 @@
+{
+  "version": "1.0.26",
+  "notes": "New black, white and gray look with the new logo. Removed R9inycord Theme, MiniChat and Notification Sounds.",
+  "files": {
+    "patcher.js": "8a554fb0470f0eca2209e370b8680dec04e8af422b4ed8e74cfe31aca2146ac3",
+    "preload.js": "3a478797459f87364a822984533beb2b32c8b6ba2b5d8c4dbdb48b9777949811",
+    "renderer.js": "8cafe48c18174c7e626cc3913ac78d45426cc02f1cd8211f016693e081687c85",
+    "renderer.css": "38f3c332e1b525deedee08cba1542d69f4ec4bf1b4c9e574f88bd5c1f60d35d7"
+  }
+}

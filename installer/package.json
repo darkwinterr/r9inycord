@@ -1,0 +1,59 @@
+{
+  "name": "r9inycord-installer",
+  "productName": "R9inycord Installer",
+  "version": "2.0.0",
+  "description": "Installs R9inycord into the Discord desktop app.",
+  "main": "main.js",
+  "license": "GPL-3.0-or-later",
+  "author": "darkwinterr",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js",
+    "dist:win": "electron-builder --win portable",
+    "dist:mac": "electron-builder --mac zip"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "quest.raincord.r9inycord-installer",
+    "productName": "R9inycord Installer",
+    "files": [
+      "main.js",
+      "preload.js",
+      "installer.js",
+      "ui/**",
+      "payload/**",
+      "LICENSE",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "R9inycord.Installer.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "category": "public.app-category.utilities",
+      "artifactName": "R9inycord.Installer.Mac.zip"
+    }
+  }
+}
