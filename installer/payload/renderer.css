@@ -43,3 +43,48 @@ display: none !important;
 .r9-cat-head:hover{background:#ffffff08}
 .r9-chip{border-color:#ffffff18}
 .r9-chip:hover{border-color:#ffffff36;background:#ffffff10}
+
+/* R9inycord 1.0.28: settings in the R9inycord 2.0 layout. Flat dark cards with a thin border, a header card with the name and version and its buttons on the right, list rows with a line between them, and plain grey buttons. */
+:root{--r9f-card:#111113;--r9f-line:#2a2a2f;--r9f-btn:#26262b;--r9f-btn-hover:#303036;--r9f-muted:#a1a1aa;--r9f-radius:14px}
+.r9-home{gap:16px}
+.r9-home .r9-hero{align-items:center;gap:14px;padding:22px 24px;border-radius:var(--r9f-radius);background:var(--r9f-card);border:1px solid var(--r9f-line);box-shadow:none}
+.r9-home .r9-hero-logo{width:44px;height:44px;flex-basis:44px;border-radius:12px;box-shadow:none}
+.r9-hero-kicker{display:none}
+.r9-home .r9-hero-title{font-size:28px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.r9-home .r9-hero-sub{margin-top:4px;font-size:14px;color:var(--r9f-muted)}
+.r9-hero-side{flex-direction:row;align-items:center;gap:10px}
+.r9-home .r9-hero-ver{padding:4px 10px;border-radius:8px;border:0;background:#ffffff0d;color:var(--r9f-muted);font-family:inherit;font-size:13px;font-weight:600}
+.r9-hero-btn,.r9-more{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 18px;border-radius:10px;font-size:15px;font-weight:500;color:#fff;background:var(--r9f-btn);border:1px solid #ffffff10;box-shadow:none;white-space:nowrap;transition:background .12s}
+.r9-hero-btn:hover,.r9-more:hover{background:var(--r9f-btn-hover);filter:none;border-color:#ffffff10;color:#fff}
+.r9-more{display:block;width:100%;text-align:center;margin-top:12px}
+.r9-sec,.r9-home>section{padding:6px 24px;border-radius:var(--r9f-radius);background:var(--r9f-card);border:1px solid var(--r9f-line)}
+.r9-sec-h{margin:0;padding:18px 0 14px;border-bottom:1px solid var(--r9f-line)}
+.r9-sec-h h3{font-size:17px;font-weight:600}
+.r9-sec-h p{font-size:14px;color:var(--r9f-muted);margin-top:4px}
+.r9-home h2:before{display:none}
+.r9-home .vc-settings-quickActions-card{padding:16px 0 18px!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.r9-home .vc-settings-quickActions-pill{padding:11px 16px;border-radius:10px;font-weight:500;background:var(--r9f-btn);border:1px solid #ffffff10;box-shadow:none;transform:none}
+.r9-home .vc-settings-quickActions-pill:hover{background:var(--r9f-btn-hover);border-color:#ffffff10;color:#fff;box-shadow:none;transform:none}
+.r9-home .vc-settings-quickActions-pill svg,.r9-home .vc-settings-quickActions-img{color:var(--r9f-muted)}
+.r9-switches{grid-template-columns:1fr!important;gap:0!important}
+.r9-switches>.vc-form-switch-wrapper{margin:0!important;padding:16px 0;border-radius:0;background:none;border:0;border-bottom:1px solid var(--r9f-line)}
+.r9-switches>.vc-form-switch-wrapper:last-child{border-bottom:0}
+.r9-switches>.vc-form-switch-wrapper:hover{background:none}
+.r9-switches .vc-form-switch-description{color:var(--r9f-muted)}
+.r9-sec-win{padding:18px 24px}
+.r9-warning{border-radius:10px;border:1px solid #7f1d1d66;background:#3b1518;color:#fecaca}
+.r9-warning:before{background:#7f1d1d;color:#fecaca}
+.r9-warning b{color:#fca5a5}
+.r9-cat{border-radius:var(--r9f-radius);border:1px solid var(--r9f-line);background:var(--r9f-card)}
+.r9-cat-open{border-color:#3a3a40}
+.r9-cat-head:hover{background:#ffffff06}
+.r9-cat-chevron{color:var(--r9f-muted)}
+.r9-cat-footer{border-color:var(--r9f-line)}
+.vc-addon-card{border-radius:12px!important;border:1px solid var(--r9f-line)!important;background:var(--r9f-card)!important;box-shadow:none!important}
+.vc-addon-card:hover{border-color:#3a3a40!important;box-shadow:none!important}
+.vc-addon-badge{background:#ffffff12!important;color:var(--r9f-muted)!important;box-shadow:none!important;letter-spacing:0;font-weight:600!important}
+.vc-plugins-info-card{border-radius:var(--r9f-radius)!important;border:1px solid var(--r9f-line)!important;background:var(--r9f-card)!important}
+.r9-chip{background:var(--r9f-btn);border:1px solid #ffffff10;font-weight:500}
+.r9-chip:hover{background:var(--r9f-btn-hover);border-color:#ffffff10}
+.r9-chip-on,.r9-chip-on:hover{background:#fff;color:#0b0b0c;border-color:transparent}
+.vc-settings-tab button.vc-plugins-restart-button,.vc-plugins-restart-button.vc-plugins-restart-button{background:var(--r9f-btn)!important;border:1px solid #ffffff10!important;box-shadow:none}
