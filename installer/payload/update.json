@@ -1,10 +1,10 @@
 {
-  "version": "1.0.27",
-  "notes": "- A cleaner R9inycord settings page\n- Welcome back screen when you open Discord after time away\n- Updates now pop up in the middle of the screen with what's new, plus a reminder card at the bottom\n- Removed leftover MiniChat, Notification Sounds and old theme code (smaller and faster to load)\n- New installer with a top bar, a tutorial and Windows and Mac help",
+  "version": "1.0.28",
+  "notes": "- R9inycord settings in the new R9inycord 2.0 layout: flat dark cards, a header with the version and Check for updates, and cleaner option rows\n- The sidebar now reads R9inycord Settings, with R9inycord, Plugins, Themes & CSS and Backup\n- Simpler plugin cards, filters and buttons",
   "files": {
     "patcher.js": "178f7dbd7827354d455b04fe9d7f3eb46ab2cc56f9ce3fcf3c885c441cfc6cc8",
     "preload.js": "ffe1cb50e9abd3d94e356c9fb9ebfab3a67ddade4f2930e1a5adab3b2a94dc04",
-    "renderer.js": "788f5f27c3fa091ec0cfb10b269fc6ae13413f9010465eb25748d1508ba407f8",
-    "renderer.css": "daeffd929f52628fe1853730a2423c2d689695255b3785be398c22bae0648419"
+    "renderer.js": "1ff93c5b126d5d2ce81bd13998a67fad3da3ce68148667bf0c9390a2172aa436",
+    "renderer.css": "d0315487807d80b85d07d8ef8eef47bdba8902a6a3a81803fd869fbe07ef837f"
   }
 }
