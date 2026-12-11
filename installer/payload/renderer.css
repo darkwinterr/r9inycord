@@ -88,3 +88,64 @@ display: none !important;
 .r9-chip:hover{background:var(--r9f-btn-hover);border-color:#ffffff10}
 .r9-chip-on,.r9-chip-on:hover{background:#fff;color:#0b0b0c;border-color:transparent}
 .vc-settings-tab button.vc-plugins-restart-button,.vc-plugins-restart-button.vc-plugins-restart-button{background:var(--r9f-btn)!important;border:1px solid #ffffff10!important;box-shadow:none}
+
+/* R9inycord 1.0.29: pop-ups, the welcome screen and the plugins page in the R9inycord 2.0 style.
+   Notices are flat 400px cards in the bottom-right corner with a thin border, the title over the text,
+   and small buttons on the right: blue for the main one, grey for the rest. */
+:root{--r9n-bg:var(--background-base-lowest,#0f0f11);--r9n-line:rgb(255 255 255 / 9%);--r9n-text:#f2f3f5;--r9n-muted:#a1a1aa;--r9n-blue:var(--brand-500,#5865f2);--r9n-grey:#2b2d31;--r9n-grey-hover:#35373c}
+#r9-update-popup{inset:auto 16px 16px auto!important;display:block!important;background:none!important;backdrop-filter:none!important;animation:none!important}
+#r9-update-popup .r9u-box,#r9-update-card,#r9-welcome .r9w-box{width:min(400px,calc(100vw - 32px))!important;box-sizing:border-box;padding:16px!important;border-radius:8px!important;color:var(--r9n-text)!important;background:var(--r9n-bg)!important;border:1px solid var(--r9n-line)!important;box-shadow:0 8px 24px rgb(0 0 0 / 40%)!important;animation:r9n-in .18s ease-out!important;text-align:left!important}
+#r9-update-popup .r9u-head{gap:12px!important;margin-bottom:8px!important;align-items:flex-start!important}
+#r9-update-popup .r9u-logo,#r9-update-card img{width:40px!important;height:40px!important;border-radius:10px!important;box-shadow:none!important}
+#r9-update-popup .r9u-kicker,#r9-update-card .r9m-k,#r9-welcome .r9w-kicker{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--r9n-muted)!important}
+#r9-update-popup .r9u-title,#r9-update-card .r9m-h{font-size:16px!important;font-weight:600!important;letter-spacing:0!important;margin:2px 0 0!important}
+#r9-update-popup .r9u-vers{display:block!important;margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font:500 13px var(--font-primary,sans-serif)!important;color:var(--r9n-muted)!important}
+#r9-update-popup .r9u-vers b{color:var(--r9n-text)!important}
+#r9-update-popup .r9u-sub,#r9-welcome .r9w-sub{font-size:14px!important;line-height:1.4!important;color:var(--r9n-muted)!important;margin-bottom:12px!important}
+#r9-update-popup .r9u-notes-h,#r9-welcome .r9w-new b{font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:var(--r9n-text)!important;margin:0 0 4px!important}
+#r9-update-popup .r9u-notes,#r9-welcome .r9w-new{margin:0 0 14px!important;padding:0!important;max-height:160px;border:0!important;background:none!important;border-radius:0!important;font-size:13px!important;color:var(--r9n-muted)!important}
+#r9-update-popup .r9u-notes li::before,#r9-welcome .r9w-new li::before{background:var(--r9n-muted)!important}
+#r9-update-popup .r9u-bar::after{background:var(--r9n-blue)!important}
+#r9-update-popup .r9u-row,#r9-welcome .r9w-row{justify-content:flex-end!important;gap:8px!important;margin-top:0!important}
+#r9-welcome .r9w-row button{flex:none!important}
+#r9-update-popup button,#r9-update-card button,#r9-welcome button{padding:7px 14px!important;border-radius:8px!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important;filter:none!important;transition:background .12s!important}
+#r9-update-popup .r9u-main,#r9-update-card .r9m-go,#r9-welcome .r9w-main{color:#fff!important;background:var(--r9n-blue)!important}
+#r9-update-popup .r9u-main:hover,#r9-update-card .r9m-go:hover,#r9-welcome .r9w-main:hover{background:var(--brand-560,#4752c4)!important}
+#r9-update-popup .r9u-alt,#r9-welcome .r9w-alt{color:var(--r9n-text)!important;background:var(--r9n-grey)!important;border:0!important}
+#r9-update-popup .r9u-alt:hover,#r9-welcome .r9w-alt:hover{background:var(--r9n-grey-hover)!important}
+#r9-update-popup .r9u-link,#r9-welcome .r9w-off{padding:7px 4px!important;color:var(--r9n-muted)!important;background:none!important;text-decoration:none!important;font-size:13px!important}
+#r9-update-popup .r9u-link:hover,#r9-welcome .r9w-off:hover{color:var(--r9n-text)!important;text-decoration:underline!important}
+#r9-update-card{right:16px!important;bottom:16px!important;gap:12px!important;align-items:center!important}
+#r9-update-card .r9m-x{top:8px!important;right:8px!important;width:20px!important;height:20px!important;padding:0!important;background:none!important;border:0!important;color:var(--r9n-muted)!important}
+#r9-welcome{inset:auto 16px 16px auto!important;display:block!important;background:none!important;backdrop-filter:none!important;animation:none!important}
+#r9-welcome .r9w-box{display:grid!important;grid-template-columns:40px 1fr;column-gap:12px;align-items:start}
+#r9-welcome .r9w-box>*{grid-column:1/-1}
+#r9-welcome .r9w-av{grid-column:1!important;grid-row:1/span 3;width:40px!important;height:40px!important;margin:0!important;box-shadow:none!important}
+#r9-welcome .r9w-kicker,#r9-welcome .r9w-title,#r9-welcome .r9w-sub{grid-column:2!important}
+#r9-welcome .r9w-title{font-size:16px!important;font-weight:600!important;letter-spacing:0!important;margin:2px 0 4px!important}
+#r9-welcome .r9w-sub{margin-bottom:12px!important}
+#r9-welcome .r9w-off{justify-self:end;margin-top:6px!important}
+@keyframes r9n-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){#r9-update-popup .r9u-box,#r9-update-card,#r9-welcome .r9w-box{animation:none!important}}
+
+/* Plugins page: a "Name (count)" heading over a two-column grid of flat cards, as in R9inycord 2.0. */
+.vc-plugins-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.vc-addon-card{padding:14px!important;border-radius:10px!important;border:1px solid rgb(255 255 255 / 8%)!important;background:rgb(255 255 255 / 3%)!important;transform:none!important;box-shadow:none!important}
+.vc-addon-card:hover{border-color:rgb(255 255 255 / 14%)!important}
+.vc-addon-name,.vc-addon-title{font-size:15px!important;font-weight:600!important}
+.vc-addon-note{font-size:13px!important;color:var(--r9n-muted)!important}
+.vc-addon-author{font-size:12px!important;color:var(--r9n-muted)!important}
+.r9-cats{gap:22px!important}
+.r9-cat,.r9-cat-open{border:0!important;border-radius:0!important;background:none!important;overflow:visible!important}
+.r9-cat-head{padding:0 0 10px!important;gap:8px!important}
+.r9-cat-head:hover{background:none!important}
+.r9-cat-name{font-size:16px!important;font-weight:600!important}
+.r9-cat-count{margin-left:4px!important;font-size:13px!important;font-weight:500!important;color:var(--r9n-muted)!important}
+.r9-cat-chevron{order:3;margin-left:auto}
+.r9-cat-grid{padding:0!important}
+.r9-cat-footer{margin:12px 0 0!important;border-radius:8px!important}
+.r9-filters{padding:12px 14px;border-radius:10px;border:1px solid rgb(255 255 255 / 8%);background:rgb(255 255 255 / 3%);margin:0 0 18px!important}
+.r9-chips-label{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important}
+.r9-chip{padding:6px 12px!important;border-radius:8px!important;font-size:14px!important}
+.r9-chip-on,.r9-chip-on:hover{background:var(--r9n-blue)!important;color:#fff!important}
+@media (max-width:760px){.vc-plugins-grid{grid-template-columns:1fr!important}}
