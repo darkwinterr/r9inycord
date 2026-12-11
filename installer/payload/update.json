@@ -1,10 +1,10 @@
 {
-  "version": "1.0.28",
-  "notes": "- R9inycord settings in the new R9inycord 2.0 layout: flat dark cards, a header with the version and Check for updates, and cleaner option rows\n- The sidebar now reads R9inycord Settings, with R9inycord, Plugins, Themes & CSS and Backup\n- Simpler plugin cards, filters and buttons",
+  "version": "1.0.29",
+  "notes": "- Update pop-ups and the welcome back message now look like R9inycord 2.0: a flat card in the bottom-right corner with the main button in blue\n- Plugins page in the R9inycord 2.0 style: a two-column grid of flat cards, with simpler category headings and filters",
   "files": {
     "patcher.js": "178f7dbd7827354d455b04fe9d7f3eb46ab2cc56f9ce3fcf3c885c441cfc6cc8",
     "preload.js": "ffe1cb50e9abd3d94e356c9fb9ebfab3a67ddade4f2930e1a5adab3b2a94dc04",
-    "renderer.js": "1ff93c5b126d5d2ce81bd13998a67fad3da3ce68148667bf0c9390a2172aa436",
-    "renderer.css": "d0315487807d80b85d07d8ef8eef47bdba8902a6a3a81803fd869fbe07ef837f"
+    "renderer.js": "39e4103d2c972f0f363c9205579b65064506fe3e4915b8f2a30dc2b9e98d154f",
+    "renderer.css": "53f195a4d51a066ec5718441546ccc0f49939e7b91aad54f0579e7d06d4aa4f4"
   }
 }
