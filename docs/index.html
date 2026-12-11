@@ -5,53 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R9inycord</title>
 <meta name="claude:search" content="Download page for R9inycord, a Discord client mod built on Vencord with its own dark chrome theme, plugins and automatic updates. Visitors download the Windows or Mac installer, read the install steps, see what is new in the latest version and read answers to common questions. Dark, glossy product landing page with a mock Discord window, similar to client-mod sites like Vencord or Equicord.">
-<meta name="description" content="R9inycord is a Discord mod with its own look, more than 100 plugins and updates that install themselves. Free for Windows and Mac.">
+<meta name="description" content="R9inycord is a Discord mod with its own look, more than 150 plugins and updates that install themselves. Free for Windows and Mac.">
 <meta name="theme-color" content="#08080a">
 <meta property="og:title" content="R9inycord">
-<meta property="og:description" content="A Discord mod with its own look, more than 100 plugins and updates that install themselves.">
+<meta property="og:description" content="A Discord mod with its own look, more than 150 plugins and updates that install themselves.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{color-scheme:dark;--bg:#08080a;--bg2:#0e0e11;--card:#141418;--line:#24242b;--ink:#f2f2f4;--mute:#a3a3ad;--dim:#6f6f79;--blue:#5865f2;--blue2:#7983ff;--chrome:linear-gradient(180deg,#ffffff 0%,#d6d6dc 38%,#8d8d96 52%,#e9e9ee 70%,#b4b4bc 100%)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-:focus-visible{outline:2px solid var(--blue2);outline-offset:3px;border-radius:8px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(8,8,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);padding:12px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 800 21px Archivo,sans-serif;letter-spacing:-.02em}
-.brand img{width:34px;height:34px;border-radius:50%}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
-.links a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.main{background:var(--blue);color:#fff;box-shadow:0 10px 30px -10px rgba(88,101,242,.8),inset 0 1px 0 rgba(255,255,255,.25)}
-.btn.main:hover{background:#4752e0}
-.btn.alt{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid rgba(255,255,255,.1)}
-.btn.alt:hover{background:rgba(255,255,255,.11)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
-.btn svg{width:20px;height:20px;flex:none}
-@media(max-width:720px){.links{display:none}nav .btn{margin-left:auto}}
-
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,80px);padding-bottom:0;background:
- radial-gradient(900px 520px at 78% 8%,rgba(88,101,242,.30),transparent 62%),
+ radial-gradient(900px 520px at 78% 8%,rgba(255,255,255,.10),transparent 62%),
  radial-gradient(700px 480px at 8% 30%,rgba(255,255,255,.07),transparent 60%),var(--bg)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(36px,5vw,56px);justify-items:center;text-align:center}
-.logo-big{width:clamp(96px,12vw,132px);height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px -12px rgba(0,0,0,.9),0 0 80px rgba(160,170,255,.18)}
+.logo-big{width:clamp(96px,12vw,132px);height:auto;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px -12px rgba(0,0,0,.9),0 0 80px rgba(255,255,255,.12)}
 .word{font:italic 800 clamp(52px,9vw,104px)/0.95 Archivo,sans-serif;letter-spacing:-.035em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .08em .06em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
 .lead{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:600px;margin:18px auto 0}
 .lead b{color:var(--ink);font-weight:600}
@@ -61,46 +32,46 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 
 /* mock discord window */
 .shot{width:100%;max-width:1120px;position:relative;z-index:1;margin-bottom:-2px}
-.win{border-radius:16px 16px 0 0;border:1px solid #2c2c34;border-bottom:0;background:#0d0d10;box-shadow:0 -30px 120px -30px rgba(88,101,242,.45),0 0 0 6px rgba(255,255,255,.025);overflow:hidden;text-align:left;font-size:14px}
-.bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#111115;border-bottom:1px solid #1f1f25}
-.bar i{width:11px;height:11px;border-radius:50%;background:#2e2e36}
+.win{border-radius:16px 16px 0 0;border:1px solid #2c2c2c;border-bottom:0;background:#0d0d0d;box-shadow:0 -30px 120px -30px rgba(255,255,255,.16),0 0 0 6px rgba(255,255,255,.025);overflow:hidden;text-align:left;font-size:14px}
+.bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#111;border-bottom:1px solid #1f1f1f}
+.bar i{width:11px;height:11px;border-radius:50%;background:#2e2e2e}
 .bar span{margin:0 auto;font-size:12px;color:var(--dim);font-weight:500}
 .app{display:grid;grid-template-columns:72px 210px minmax(0,1fr);height:clamp(380px,44vw,520px)}
-.rail{background:#09090b;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0}
-.rail b{width:46px;height:46px;border-radius:50%;background:#1c1c22;display:block}
-.rail b:nth-child(1){border-radius:14px;background:var(--blue)}
-.rail b:nth-child(3){background:linear-gradient(135deg,#3a3a44,#1c1c22)}
-.rail hr{width:28px;border:0;border-top:2px solid #1e1e24;margin:2px 0}
-.side{background:#0f0f12;padding:18px 12px;border-right:1px solid #1a1a1f}
+.rail{background:#080808;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0}
+.rail b{width:46px;height:46px;border-radius:50%;background:#1c1c1c;display:block}
+.rail b:nth-child(1){border-radius:14px;background:#fff}
+.rail b:nth-child(3){background:linear-gradient(135deg,#3a3a3a,#1c1c1c)}
+.rail hr{width:28px;border:0;border-top:2px solid #1e1e1e;margin:2px 0}
+.side{background:#0f0f0f;padding:18px 12px;border-right:1px solid #1a1a1a}
 .side h6{margin:0 0 8px 10px;font:600 11px Inter,sans-serif;color:var(--dim)}
 .side p{padding:7px 10px;border-radius:7px;color:var(--mute);font-weight:500;margin-bottom:2px}
-.side p.on{background:#1d1d23;color:var(--ink)}
+.side p.on{background:#1d1d1d;color:var(--ink)}
 .side .gap{height:16px}
-.main{padding:22px 24px;overflow:hidden;position:relative;background:#0c0c0f}
-.top{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #232329;border-radius:12px;background:#121216}
+.main{padding:22px 24px;overflow:hidden;position:relative;background:#0c0c0c}
+.top{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid #232323;border-radius:12px;background:#121212}
 .top img{width:40px;height:40px;border-radius:50%}
 .top h4{margin:0;font:700 18px Inter,sans-serif}
 .top small{color:var(--dim);font-size:12.5px}
-.top .v{margin-left:auto;font-size:12px;color:var(--mute);background:#1d1d23;padding:4px 9px;border-radius:7px;font-weight:600}
+.top .v{margin-left:auto;font-size:12px;color:var(--mute);background:#1d1d1d;padding:4px 9px;border-radius:7px;font-weight:600}
 .chips{display:flex;gap:8px;margin:16px 0 14px}
-.chips span{padding:6px 14px;border-radius:8px;background:#1a1a1f;color:var(--mute);font-weight:500;font-size:13px}
-.chips span.on{background:var(--blue);color:#fff}
+.chips span{padding:6px 14px;border-radius:8px;background:#1a1a1a;color:var(--mute);font-weight:500;font-size:13px}
+.chips span.on{background:#fff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pc{padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
 .pc b{font-weight:600;font-size:14px}
 .pc span{grid-column:1;color:var(--dim);font-size:12.5px;line-height:1.4}
-.tg{grid-row:1/3;grid-column:2;width:38px;height:22px;border-radius:11px;background:#2b2b33;position:relative;align-self:start}
-.tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#8a8a94;transition:.2s}
-.tg.on{background:var(--blue)}.tg.on::after{left:19px;background:#fff}
-.toast{position:absolute;right:18px;bottom:18px;width:min(300px,60%);background:#121215;border:1px solid #2a2a31;border-radius:12px;padding:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.9)}
+.tg{grid-row:1/3;grid-column:2;width:38px;height:22px;border-radius:11px;background:#2b2b2b;position:relative;align-self:start}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#8a8a8a;transition:.2s}
+.tg.on{background:#fff}.tg.on::after{left:19px;background:#000}
+.toast{position:absolute;right:18px;bottom:18px;width:min(300px,60%);background:#121212;border:1px solid #2a2a2a;border-radius:12px;padding:14px;box-shadow:0 20px 50px -10px rgba(0,0,0,.9)}
 .toast .h{display:flex;gap:10px;align-items:center}
 .toast img{width:34px;height:34px;border-radius:50%}
 .toast small{display:block;color:var(--dim);font-size:11.5px}
 .toast strong{font-size:14.5px}
 .toast p{color:var(--mute);font-size:12.5px;margin:10px 0 12px;line-height:1.45}
 .toast .row{display:flex;gap:8px;justify-content:flex-end}
-.toast .row span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;background:#26262c}
-.toast .row span.b{background:var(--blue);color:#fff}
+.toast .row span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:7px;background:#262626}
+.toast .row span.b{background:#fff;color:#000}
 @media(max-width:860px){.app{grid-template-columns:60px minmax(0,1fr)}.side{display:none}.rail b{width:38px;height:38px}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.pc:nth-child(n+4){display:none}.toast{display:none}.main{padding:14px}.top .v{display:none}.app{grid-template-columns:minmax(0,1fr)}.rail{display:none}}
 
@@ -109,48 +80,48 @@ nav .wrap{display:flex;align-items:center;gap:20px}
 .sec-h h2{font-size:clamp(32px,4.4vw,50px);font-weight:800}
 .sec-h p{color:var(--mute);margin-top:14px;font-size:17px}
 .feats{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.f{grid-column:span 4;background:linear-gradient(180deg,#131317,#0f0f12);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.f{grid-column:span 4;background:linear-gradient(180deg,#131313,#0f0f0f);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
 .f.wide{grid-column:span 8}
 .f h3{font-size:22px;font-weight:700;margin:18px 0 8px}
 .f p{color:var(--mute)}
-.f .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(88,101,242,.14);border:1px solid rgba(88,101,242,.35);color:var(--blue2)}
+.f .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#1a1a1a;border:1px solid #303030;color:#fff}
 .f .ic svg{width:24px;height:24px}
 .big{font:800 clamp(56px,7vw,84px)/1 Archivo,sans-serif;letter-spacing:-.04em;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:6px}
 .f.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:9px;background:#1a1a1f;border:1px solid #26262d;color:#d4d4da}
-.tags span.on{border-color:rgba(88,101,242,.55);background:rgba(88,101,242,.12);color:#c9cdff}
+.tags span{font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:9px;background:#1a1a1a;border:1px solid #262626;color:#d4d4d4}
+.tags span.on{border-color:#5a5a5a;background:#222;color:#fff}
 .f.q{grid-column:span 3}
 @media(max-width:980px){.f,.f.wide,.f.q{grid-column:span 6}.f.wide{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.f,.f.wide,.f.q{grid-column:span 12}}
 
 /* install */
-.install{background:var(--bg2);border-block:1px solid #17171b}
+.install{background:var(--bg2);border-block:1px solid #161616}
 .inst{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
-.tabs{display:inline-flex;padding:4px;border-radius:12px;background:#17171b;border:1px solid var(--line);margin-bottom:22px}
+.tabs{display:inline-flex;padding:4px;border-radius:12px;background:#161616;border:1px solid var(--line);margin-bottom:22px}
 .tabs button{min-height:44px;padding:0 20px;border-radius:9px;border:0;background:none;color:var(--mute);font:600 15px Inter,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:#26262d;color:var(--ink)}
+.tabs button[aria-selected=true]{background:#262626;color:var(--ink)}
 ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px;border-radius:16px;background:#121216;border:1px solid var(--line)}
-ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px Archivo,sans-serif;background:var(--blue);color:#fff}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px;border-radius:16px;background:#121212;border:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 18px Archivo,sans-serif;background:#fff;color:#000}
 ol.steps b{display:block;font-size:16.5px;margin-bottom:2px}
 ol.steps span{color:var(--mute);font-size:15px}
-.note{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed #2c2c34;color:var(--mute);font-size:14.5px}
+.note{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed #2c2c2c;color:var(--mute);font-size:14.5px}
 .pane[hidden]{display:none}
 
 /* changelog */
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
-.rel{border-radius:20px;border:1px solid var(--line);background:#111114;padding:clamp(22px,3vw,32px)}
+.rel{border-radius:20px;border:1px solid var(--line);background:#111;padding:clamp(22px,3vw,32px)}
 .rel .vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .rel .vh strong{font:800 34px Archivo,sans-serif;letter-spacing:-.03em}
 .rel .vh span{color:var(--dim);font-size:14px}
-.rel ul{margin:0;padding-left:20px;color:#d6d6dc;display:grid;gap:8px}
-.rel ul li::marker{color:var(--blue2)}
-.rel a{display:inline-block;margin-top:18px;color:var(--blue2);font-weight:600;text-decoration:none}
+.rel ul{margin:0;padding-left:20px;color:#d6d6d6;display:grid;gap:8px}
+.rel ul li::marker{color:#fff}
+.rel a{display:inline-block;margin-top:18px;color:#fff;font-weight:600;text-decoration:none}
 
 /* faq */
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-details{border:1px solid var(--line);border-radius:16px;background:#111114;padding:0 20px}
+details{border:1px solid var(--line);border-radius:16px;background:#111;padding:0 20px}
 summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;font-size:16.5px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font:500 24px Inter,sans-serif;color:var(--dim);transition:transform .2s}
@@ -159,33 +130,20 @@ details p{color:var(--mute);padding-bottom:18px}
 @media(max-width:820px){.inst,.log,.faq{grid-template-columns:minmax(0,1fr)}}
 
 /* final cta */
-.end{text-align:center;background:radial-gradient(700px 360px at 50% 100%,rgba(88,101,242,.28),transparent 70%),var(--bg)}
+.end{text-align:center;background:radial-gradient(700px 360px at 50% 100%,rgba(255,255,255,.09),transparent 70%),var(--bg)}
 .end h2{font-size:clamp(34px,5vw,56px);font-weight:800}
 .end p{color:var(--mute);margin:14px auto 0;max-width:520px}
-footer{border-top:1px solid #17171b;padding:28px max(5vw,16px);color:var(--dim);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-footer a{color:var(--mute)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body data-page="home">
 
-<nav>
- <div class="wrap">
-  <a class="brand" href="#top"><img src="logo.png" alt=""><span>R9inycord</span></a>
-  <div class="links">
-   <a href="#features">Features</a><a href="#install">Install</a><a href="#new">What's new</a><a href="#faq">FAQ</a>
-  </div>
-  <a class="btn main sm" href="#install">Download</a>
- </div>
-</nav>
 
 <header class="band hero" id="top">
  <div class="wrap">
   <div>
    <img class="logo-big" src="logo.png" alt="R9inycord logo" width="132" height="132" style="margin:0 auto 26px">
    <h1 class="word">R9inycord</h1>
-   <p class="lead">Discord with <b>its own look</b>, <b>more than 100 plugins</b> and <b>updates that install themselves</b>. Free for Windows and Mac.</p>
+   <p class="lead">Discord with <b>its own look</b>, <b>more than 150 plugins</b> and <b>updates that install themselves</b>. Free for Windows and Mac.</p>
    <div class="cta">
     <a class="btn main" id="dl-main" href="https://github.com/darkwinterr/r9inycord/releases/latest/download/R9inycord.Installer.exe">
      <svg id="dl-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7L3 18.5zM11 12.5h10V21l-10-1.4z"/></svg>
@@ -232,7 +190,7 @@ footer a{color:var(--mute)}
   </div>
   <div class="feats">
    <div class="f wide">
-    <div><span class="big">100+</span><h3 style="margin-top:4px">Plugins, ready to switch on</h3><p>Message logging, silent typing, better folders, free emoji and stickers, and lots more. Each one is a single switch.</p></div>
+    <div><span class="big">150+</span><h3 style="margin-top:4px">Plugins, ready to switch on</h3><p>Message logging, silent typing, better folders, free emoji and stickers, and lots more. Each one is a single switch.</p></div>
     <div class="tags" id="tags"></div>
    </div>
    <div class="f">
@@ -329,13 +287,8 @@ footer a{color:var(--mute)}
  </div>
 </section>
 
-<footer>
- <div class="wrap">
-  <span>R9inycord is built on <a href="https://github.com/Vendicated/Vencord">Vencord</a> and licensed under GPL-3.0. Not affiliated with Discord or the Vencord team.</span>
-  <span><a href="https://github.com/darkwinterr/r9inycord">Source code</a></span>
- </div>
-</footer>
 
+<script src="site.js"></script>
 <script>
 {
 const R = "https://github.com/darkwinterr/r9inycord/releases/latest/download/";

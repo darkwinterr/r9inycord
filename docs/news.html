@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R9inycord news</title>
+<meta name="claude:search" content="News and announcements for R9inycord, a Discord client mod, with every release and its changes listed newest first. Visitors read short update cards with dates and open a release for the full notes. Dark grid of news cards, like a blog or changelog.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.n{padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .15s,background .15s}
+a.n:hover{border-color:#444;background:var(--card2)}
+.n time{font-size:13.5px;color:var(--dim)}
+.n h2{font:700 21px Inter,sans-serif;letter-spacing:-.01em;line-height:1.25}
+.n p{color:var(--mute);font-size:15px}
+.n .k{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:#1c1c1c;border:1px solid #2c2c2c;color:#cfcfcf}
+.n .k.w{background:#fff;color:#000;border-color:#fff}
+</style>
+</head>
+<body data-page="news">
+<section class="band ph"><div class="wrap">
+ <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>News</h1>
+ <p>Announcements and updates from R9inycord.</p>
+</div></section>
+<section class="band sub"><div class="wrap"><div class="nl" id="list"></div><p class="empty" id="none" hidden>No news yet.</p></div></section>
+<script src="site.js"></script>
+<script>
+{
+// Posts written by hand. Add new ones at the top: date (YYYY-MM-DD), title, short text, and an optional link.
+const POSTS = [
+ { date: "2026-12-11", title: "R9inycord has a website", text: "Download R9inycord, browse every plugin and read the docs, all in one place.", link: "./" }
+];
+const $ = id => document.getElementById(id), esc = R9.esc;
+const local = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const card = (x) => (x.link ? '<a class="card n" href="' + esc(x.link) + '">' : '<div class="card n">') +
+ '<span class="k' + (x.kind === "Release" ? "" : " w") + '">' + esc(x.kind) + '</span><time>' + esc(R9.date(x.when)) + '</time><h2>' + esc(x.title) + '</h2><p>' + esc(x.text) + '</p>' + (x.link ? '</a>' : '</div>');
+const show = rel => {
+ const items = POSTS.map(p => ({ kind: "Announcement", when: local(p.date), title: p.title, text: p.text, link: p.link }))
+  .concat(rel.filter(r => !r.draft && r.published_at).map(r => {
+   const b = R9.bullets(r.body);
+   return { kind: "Release", when: new Date(r.published_at), title: (r.name || r.tag_name) + " is out", text: b.length ? b.slice(0, 2).join(". ").replace(/\.\./g, ".") : "A new version of R9inycord.", link: r.html_url };
+  }))
+  .sort((a, b) => b.when - a.when);
+ $("list").innerHTML = items.map(card).join("");
+ $("none").hidden = items.length > 0;
+};
+show([]);
+R9.releases().then(r => show(Array.isArray(r) ? r : []));
+}
+</script>
+</body>
+</html>

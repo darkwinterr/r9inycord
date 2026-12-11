@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R9inycord docs</title>
+<meta name="claude:search" content="The documentation for R9inycord, a Discord client mod: how to install it on Windows and Mac, use its settings and plugins, add custom CSS and themes, update, back up, uninstall and fix common problems. A dark guide page with a section menu on the side, like a help center or user manual.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.dg{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.toc{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px}
+.toc a{padding:9px 12px;border-radius:9px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+.toc a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.doc section{padding:28px 0;border-top:1px solid var(--line)}
+.doc section:first-child{border-top:0;padding-top:0}
+.doc h2{font-size:clamp(26px,3vw,32px);font-weight:800;margin-bottom:14px}
+.doc h3{font:600 17px Inter,sans-serif;letter-spacing:0;margin:20px 0 6px}
+.doc p,.doc li{color:#c9c9c9;max-width:68ch}
+.doc p+p{margin-top:10px}
+.doc ol,.doc ul{padding-left:22px;margin:10px 0;display:grid;gap:6px}
+.doc li::marker{color:#fff;font-weight:700}
+.doc b{color:#fff;font-weight:600}
+.doc code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#161616;border:1px solid #262626;padding:2px 6px;border-radius:6px;color:#eee}
+.tip{margin-top:14px;padding:14px 16px;border-radius:12px;background:#0f0f0f;border:1px dashed #333;color:var(--mute);font-size:15px;max-width:68ch}
+pre{overflow-x:auto;background:#0e0e0e;border:1px solid #262626;border-radius:12px;padding:16px;margin:12px 0;max-width:68ch}
+pre code{background:none;border:0;padding:0}
+@media(max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}.toc{position:static;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px}.toc a{flex:none;border:1px solid var(--line2)}}
+</style>
+</head>
+<body data-page="docs">
+<section class="band ph"><div class="wrap">
+ <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Documentation</h1>
+ <p>How to install, use and fix R9inycord.</p>
+</div></section>
+<section class="band sub"><div class="wrap dg">
+ <nav class="toc" aria-label="Sections">
+  <a href="#install">Install</a><a href="#settings">Settings</a><a href="#plugins">Plugins</a><a href="#css">Themes &amp; CSS</a><a href="#updates">Updates</a><a href="#backup">Backup</a><a href="#uninstall">Uninstall</a><a href="#fix">Fixing problems</a>
+ </nav>
+ <div class="doc">
+  <section id="install">
+   <h2>Install</h2>
+   <h3>Windows</h3>
+   <ol><li>Download <b>R9inycord.Installer.exe</b> from the <a href="./#install">download section</a>.</li><li>Run it. If Windows shows "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li><li>Pick your Discord (Stable, PTB or Canary) and click <b>Install</b>.</li><li>Fully quit Discord from the tray icon near the clock, then open it again.</li></ol>
+   <h3>Mac</h3>
+   <ol><li>Download <b>R9inycord.Installer.Mac.zip</b> and double-click it to unzip.</li><li>Open the installer. If macOS says it can't be opened, right-click it, choose <b>Open</b>, then <b>Open</b> again.</li><li>Pick your Discord and click <b>Install</b>.</li><li>Quit Discord with <b>Cmd+Q</b> and open it again.</li></ol>
+   <p class="tip">Only download R9inycord from this site. Copies from anywhere else could be changed.</p>
+  </section>
+  <section id="settings">
+   <h2>Settings</h2>
+   <p>Open Discord's settings (the gear next to your name). R9inycord adds its own group at the top called <b>R9inycord Settings</b>, with four pages:</p>
+   <ul><li><b>R9inycord</b>: your version, a <b>Check for updates</b> button, shortcuts and options.</li><li><b>Plugins</b>: every plugin, each with its own switch.</li><li><b>Themes &amp; CSS</b>: themes and your own CSS.</li><li><b>Backup</b>: save or restore your R9inycord settings.</li></ul>
+   <p>The shortcuts on the first page open notification history, the CSS editor, restart Discord, or open the R9inycord folder.</p>
+  </section>
+  <section id="plugins">
+   <h2>Plugins</h2>
+   <p>Go to <b>R9inycord Settings</b>, then <b>Plugins</b>, and flip the switch on the plugins you want. Use <b>All</b>, <b>On</b> and <b>Off</b> to filter the list. Many plugins have options: click the plugin's card to see them.</p>
+   <p>Some plugins need Discord to restart. When that happens, Discord asks you.</p>
+   <p>See what each plugin does on the <a href="plugins.html">Plugins page</a>.</p>
+  </section>
+  <section id="css">
+   <h2>Themes &amp; CSS</h2>
+   <p>R9inycord comes with its own dark look. To change it further:</p>
+   <ol><li>On the <b>R9inycord</b> settings page, turn on <b>Enable custom CSS</b>.</li><li>Click <b>Edit Custom CSS</b> and type your CSS. Changes show up right away.</li><li>On the <b>Themes &amp; CSS</b> page you can also add theme files or theme links.</li></ol>
+   <p>For example, this makes the message box rounder:</p>
+   <pre><code>[class*="channelTextArea"] { border-radius: 16px; }</code></pre>
+   <p class="tip">Only use themes from people you trust. A theme can change how Discord looks, but it can also load pictures and fonts from other websites.</p>
+  </section>
+  <section id="updates">
+   <h2>Updates</h2>
+   <p>When Discord starts, R9inycord checks for a new version. If there is one, a small pop-up in the bottom-right corner asks if you want it. Click <b>Update now</b>, wait a few seconds, then restart Discord.</p>
+   <p>Every update file is checked against its SHA-256 fingerprint before it's used, and a file that doesn't match is thrown away.</p>
+   <p>You can also click <b>Check for updates</b> on the R9inycord settings page at any time. To stop the pop-ups, turn off <b>Notify about updates</b>.</p>
+  </section>
+  <section id="backup">
+   <h2>Backup</h2>
+   <p>On the <b>Backup</b> page you can save your R9inycord settings, plugins and CSS to a file, and load them again later or on another computer. Do this before reinstalling Windows or switching computers.</p>
+  </section>
+  <section id="uninstall">
+   <h2>Uninstall</h2>
+   <p>Run the installer again, pick your Discord and click <b>Uninstall</b>. Then quit and reopen Discord. It goes back to normal.</p>
+  </section>
+  <section id="fix">
+   <h2>Fixing problems</h2>
+   <h3>R9inycord is gone after a Discord update</h3>
+   <p>Discord updates can sometimes remove R9inycord. Run the installer again and click <b>Install</b>. Your settings are kept.</p>
+   <h3>Discord crashes or something stopped working</h3>
+   <ol><li>Turn off the last plugins you turned on, then restart Discord.</li><li>Check <a href="news.html">News</a> to see if a fix is on the way. Fixes come as normal updates.</li><li>If Discord won't open at all, run the installer and click <b>Uninstall</b>, then install again later.</li></ol>
+   <h3>Something else</h3>
+   <p>Report it on <a href="https://github.com/darkwinterr/r9inycord/issues">GitHub</a>. Say what you did, what happened, and your Discord version.</p>
+   <p class="tip">Client mods are against Discord's Terms of Service, so using R9inycord carries some risk to your account. Nobody can promise it's safe.</p>
+  </section>
+ </div>
+</div></section>
+<script src="site.js"></script>
+</body>
+</html>
